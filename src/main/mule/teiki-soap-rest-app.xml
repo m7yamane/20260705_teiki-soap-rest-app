@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<mule xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:teiki-risokurinku-kaijo-service-restapi="http://www.mulesoft.org/schema/mule/teiki-risokurinku-kaijo-service-restapi" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway" xmlns:apikit-soap="http://www.mulesoft.org/schema/mule/apikit-soap" xmlns:batch="http://www.mulesoft.org/schema/mule/batch" xmlns:bti="http://www.mulesoft.org/schema/mule/ee/bti" xmlns:cluster="http://www.mulesoft.org/schema/mule/ee/cluster" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:http-policy="http://www.mulesoft.org/schema/mule/mule-http" xmlns:kryo="http://www.mulesoft.org/schema/mule/kryo" xmlns:module="http://www.mulesoft.org/schema/mule/module" xmlns:sockets="http://www.mulesoft.org/schema/mule/sockets" xmlns:tls="http://www.mulesoft.org/schema/mule/tls" xmlns:tracking="http://www.mulesoft.org/schema/mule/ee/tracking" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/apikit-soap http://www.mulesoft.org/schema/mule/apikit-soap/current/mule-apikit-soap.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/teiki-risokurinku-kaijo-service-restapi http://www.mulesoft.org/schema/mule/teiki-risokurinku-kaijo-service-restapi/current/mule-teiki-risokurinku-kaijo-service-restapi.xsd">
+    <http:listener-config name="api-httpListenerConfig">
+        <http:listener-connection host="0.0.0.0" port="8081"/>
+    </http:listener-config>
+    <apikit-soap:config httpStatusVarName="httpStatus" name="soapkit-config" port="TeikiRisokurinkuKaijoPort" service="TeikiRisokurinkuKaijoService" wsdlLocation="TeikiRisokurinkuKaijoService.wsdl"/>
+    <teiki-risokurinku-kaijo-service-restapi:config name="定期利息リンク解除サービス__TeikiRisokurinkuKaijoService__REST_API_Config" doc:name="定期利息リンク解除サービス (TeikiRisokurinkuKaijoService) REST API Config" doc:id="09f6ebd4-1488-4994-97cd-968404bab554" property_host="mufg-teiki-rest-app-emown5.fmxi3r-2.jpn-e1.cloudhub.io" property_port="443" property_basePath="/api" property_protocol="HTTPS" />
+	<flow name="api-main">
+        <http:listener config-ref="api-httpListenerConfig" path="/TeikiRisokurinkuKaijoService/TeikiRisokurinkuKaijoPort">
+            <http:response statusCode="#[attributes.additionalTransportData.statusCode default 200]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[attributes.protocolHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[attributes.additionalTransportData.statusCode default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[attributes.protocolHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit-soap:router config-ref="soapkit-config">
+            <apikit-soap:message>#[payload]</apikit-soap:message>
+            <apikit-soap:attributes>#[
+              %dw 2.0
+              output application/java
+              ---
+              {
+                  headers: attributes.headers,
+                  method: attributes.method,
+                  queryString: attributes.queryString
+            }]</apikit-soap:attributes>
+        </apikit-soap:router>
+    </flow>
+    <flow name="teikiRisokurinkuKaijo:\soapkit-config">
+        <logger level="INFO" doc:name="Logger" doc:id="0b785094-78ce-4e91-9216-f66bcd2ab31c" message="#[payload]"/>
+		<ee:transform>
+            <ee:message>
+                <ee:set-payload><![CDATA[%dw 2.0
+output application/json
+ns soap http://schemas.xmlsoap.org/soap/envelope
+ns ns0 http://soa.bk.mufg.jp/mbwrapper/service/teik/fgbg/fgb2/teikirisokurinkukaijo/
+---
+(payload.body.ns0#teikiRisokurinkuKaijo.teikiRisokurinkuKaijoInput default {}) update {
+	case sh at .soakyoutsuuheader -> sh update {
+		case .responsemessagelostumu -> $ as Boolean default false
+		case .retrykahi -> $ as Boolean default false
+		case .soushinRetryFlag -> $ as Boolean default false
+	}
+}]]></ee:set-payload>
+            </ee:message>
+        </ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="4eeda7de-a6ee-42a8-9925-b5ebe0338cbe" message="#[payload]"/>
+		<teiki-risokurinku-kaijo-service-restapi:teikirisokurinkukaijo doc:name="teikiRisokurinkuKaijo" doc:id="f6e2e97f-417f-47e4-a590-678ddc6ad4cd" config-ref="定期利息リンク解除サービス__TeikiRisokurinkuKaijoService__REST_API_Config"/>
+		<logger level="INFO" doc:name="Logger" doc:id="52d899e7-9901-442a-a4ba-af2949328210" message="#[payload]"/>
+		<ee:transform doc:name="Transform Message" doc:id="53403d8c-e8c3-47a1-8ddf-10fb9f1aadc7" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+ns ns0 http://soa.bk.mufg.jp/mbwrapper/service/teik/fgbg/fgb2/teikirisokurinkukaijo/
+---
+{
+	body: {
+		ns0#teikiRisokurinkuKaijoResponse: {
+			ReturnParameter: payload
+		}
+	} write "application/xml"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="9b343210-6158-4f8b-a399-765313c4a3cd" message="#[payload]"/>
+    </flow>
+</mule>

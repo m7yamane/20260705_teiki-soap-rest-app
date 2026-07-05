@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Implementation Version: 1.0, Soakyoutsuuheader Version: 1.0, HOST Aplheader Version: 1.2 --><xs:schema targetNamespace="http://soa.bk.mufg.jp/mbwrapper/service/teik/fgbg/fgb2/teikirisokurinkukaijo/" version="1.0" xmlns:ns1="http://soa.bk.mufg.jp/data/header/" xmlns:tns="http://soa.bk.mufg.jp/mbwrapper/service/teik/fgbg/fgb2/teikirisokurinkukaijo/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+ 
+
+  <xs:import namespace="http://soa.bk.mufg.jp/data/header/" schemaLocation="TeikiRisokurinkuKaijoService_schema2.xsd"/>
+
+ 
+
+  <xs:element name="teikiRisokurinkuKaijo" type="tns:teikiRisokurinkuKaijo"/>
+
+ 
+
+  <xs:element name="teikiRisokurinkuKaijoResponse" type="tns:teikiRisokurinkuKaijoResponse"/>
+
+ 
+
+  <xs:complexType name="teikiRisokurinkuKaijo">
+
+    <xs:sequence>
+
+      <xs:element minOccurs="0" name="teikiRisokurinkuKaijoInput" type="tns:TeikiRisokurinkuKaijoInput"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="TeikiRisokurinkuKaijoInput">
+
+    <xs:complexContent>
+
+      <xs:extension base="ns1:MBWrapperServiceInput">
+
+        <xs:sequence>
+
+          <xs:element name="teikiRisokurinkuKaijoRequestmessage" type="tns:TeikiRisokurinkuKaijoRequestmessage"/>
+
+        </xs:sequence>
+
+      </xs:extension>
+
+    </xs:complexContent>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="TeikiRisokurinkuKaijoRequestmessage">
+
+    <xs:sequence>
+
+      <xs:element minOccurs="0" name="tenban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="saishiyouKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="kouzaBangou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="aiteKamoku" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="aiteKouzaBangou" type="xs:string"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="teikiRisokurinkuKaijoResponse">
+
+    <xs:sequence>
+
+      <xs:element minOccurs="0" name="ReturnParameter" type="tns:TeikiRisokurinkuKaijoOutput"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="TeikiRisokurinkuKaijoOutput">
+
+    <xs:complexContent>
+
+      <xs:extension base="ns1:MBWrapperServiceOutput">
+
+        <xs:sequence>
+
+          <xs:element name="teikiRisokurinkuKaijoResponsemessage" type="tns:TeikiRisokurinkuKaijoResponsemessage"/>
+
+        </xs:sequence>
+
+      </xs:extension>
+
+    </xs:complexContent>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="TeikiRisokurinkuKaijoResponsemessage">
+
+    <xs:sequence>
+
+      <xs:element minOccurs="0" name="kyoutsuuInjiKoumoku" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="torihikiBi" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="hyoujiKamokuMei" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="hyoujiKouzaJouhou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="hyoujiTorihikisakiMeiKana" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="hyoujiDenwaBangou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="torihikisakiMei" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tsuushinKahi" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="kaijoMongon" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="rinkuMongon" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="aitesakiKouzaBangouMongon" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="aiteYokinKamokuMongon" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="aiteKouzaBangou" type="xs:string"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+</xs:schema>

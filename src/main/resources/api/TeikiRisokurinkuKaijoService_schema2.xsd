@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Implementation Version: 1.0, Soakyoutsuuheader Version: 1.0, HOST Aplheader Version: 1.2 --><xs:schema targetNamespace="http://soa.bk.mufg.jp/data/header/" version="1.0" xmlns:ns1="http://soa.bk.mufg.jp/data/error/" xmlns:tns="http://soa.bk.mufg.jp/data/header/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+ 
+
+  <xs:import namespace="http://soa.bk.mufg.jp/data/error/" schemaLocation="TeikiRisokurinkuKaijoService_schema3.xsd"/>
+
+ 
+
+  <xs:complexType name="MBWrapperServiceInput">
+
+    <xs:complexContent>
+
+      <xs:extension base="tns:ServiceInput">
+
+        <xs:sequence>
+
+          <xs:element minOccurs="0" name="nyuuryokudenbunAplheader" type="tns:NyuuryokudenbunAplheader"/>
+
+        </xs:sequence>
+
+      </xs:extension>
+
+    </xs:complexContent>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="ServiceInput">
+
+    <xs:sequence>
+
+      <xs:element name="soakyoutsuuheader" nillable="true" type="tns:Soakyoutsuuheader"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="NyuuryokudenbunAplheader">
+
+    <xs:sequence>
+
+      <xs:element minOccurs="0" name="backendShuruiKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="denbunshuruiKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="simulationKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="serverKiban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="channelBangou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="nyuuryokutanmatsubangouServerKiban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuKiban" type="xs:string"/>
+
+      <xs:element name="tanmatsuSetteiTenban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsushuruiCode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuKanriKiban" type="xs:string"/>
+
+      <xs:element name="tanmatsukishuMeisaiCode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuSecchibashoKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="daihyoutanmatsuFlag" type="xs:string"/>
+
+      <xs:element name="torihikiKanjoutenban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="gyoumushikibetsucode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="torihikishuruicode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuSetsuzokuKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="torihikiTimingKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="teiseitorihikiFlag" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="outoudenbunHikitsugiKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="operatorbangou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="auditorbangou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuTorihikitsuuban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="kokyakubangou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="operatorauditorgrade" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="channelKanriKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="orikaeshijouhou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="atmtorihikiShuruiCode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="genbutsucounterKoushinYouhi" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="offuchidameTsuuban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tsuuchoubaitaiKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tsuuchouSethouhouKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tsuuchoumsKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tsuuchouPagesuu" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tsuuchouGyousuu" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="denpyoubaitaiUmu" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="cardbaitaiKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="torihikiKamokucode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="sairiyoukouzaFlag" type="xs:string"/>
+
+      <xs:element name="torihikiKouzatenban" type="xs:string"/>
+
+      <xs:element name="torihikiKouzabangou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="salesmessageKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="angoukahansuu" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="furikomishudanKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="shintaininshouKekkaKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="kyuukouTsuuchouFlag" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="iccardNinshoudataKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tentouuketsukeninshouKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="servergyoumuhidukeGengou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="servergyoumuhidukeWarekinen" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="servergyoumuhidukeGappi" type="xs:string"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="Soakyoutsuuheader">
+
+    <xs:sequence>
+
+      <xs:element name="originalserviceid" nillable="true" type="xs:string"/>
+
+      <xs:element name="sourceserviceid" nillable="true" type="xs:string"/>
+
+      <xs:element name="serviceid" nillable="true" type="xs:string"/>
+
+      <xs:element name="requestTimestamp" nillable="true" type="xs:string"/>
+
+      <xs:element name="responseTimestamp" nillable="true" type="xs:string"/>
+
+      <xs:element name="serviceshorikekka" nillable="true" type="xs:string"/>
+
+      <xs:element name="responsemessagelostumu" type="xs:boolean"/>
+
+      <xs:element name="retrykahi" type="xs:boolean"/>
+
+      <xs:element name="soushinRetryFlag" type="xs:boolean"/>
+
+      <xs:element name="requestUserId" nillable="true" type="xs:string"/>
+
+      <xs:element name="requestSystemId" nillable="true" type="xs:string"/>
+
+      <xs:element name="soakyoutsuuheaderVersion" nillable="true" type="xs:string"/>
+
+      <xs:element name="serviceVersion" nillable="true" type="xs:string"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="MBWrapperServiceOutput">
+
+    <xs:complexContent>
+
+      <xs:extension base="tns:ServiceOutput">
+
+        <xs:sequence>
+
+          <xs:element minOccurs="0" name="shutsuryokudenbunAplheader" type="tns:ShutsuryokudenbunAplheader"/>
+
+        </xs:sequence>
+
+      </xs:extension>
+
+    </xs:complexContent>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="ServiceOutput">
+
+    <xs:sequence>
+
+      <xs:element name="soakyoutsuuheader" nillable="true" type="tns:Soakyoutsuuheader"/>
+
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="soakyoutsuuerrorjouhou" nillable="true" type="ns1:Soakyoutsuuerrorjouhou"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+ 
+
+  <xs:complexType name="ShutsuryokudenbunAplheader">
+
+    <xs:sequence>
+
+      <xs:element minOccurs="0" name="backendShuruiKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="denbunShuruiKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="shorihidukeWarekinengappi" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="shorijikokuJifun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="angoukahansuu" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="serverKiban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="hostSecchibashoKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="channelBangou" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="nyuuryokutanmatsubangouServerKiban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuKiban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuSetteiTenban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsushuruiCode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuKanriKiban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsukishuMeisaiCode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuSecchibashoKubun" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="daihyoutanmatsuFlag" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="shutsuryokuseigyoCode" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="tanmatsuTorihikitsuuban" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="auditorgrade" type="xs:string"/>
+
+      <xs:element minOccurs="0" name="orikaeshijouhou" type="xs:string"/>
+
+    </xs:sequence>
+
+  </xs:complexType>
+
+</xs:schema>
