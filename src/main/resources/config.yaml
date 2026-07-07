@@ -1,6 +1,6 @@
 rest:
   api:
-    host: "teiki-rest-soap-app-v2-emown5.fmxi3r-2.jpn-e1.cloudhub.io"
+    host: "teiki-rest2soap-gw-emown5.fmxi3r-2.jpn-e1.cloudhub.io"
     port: "443"
     basePath: "/api"
     protocol: "HTTPS"
